@@ -1,6 +1,7 @@
 # 🃏 @pokertools/engine
 
-> **Enterprise-grade Texas Hold'em poker game engine**
+> **~~Enterprise-grade Texas Hold'em poker game engine~~**
+> **PROBABLY AI SLOP! USE AT YOUR OWN RISK**
 
 [![npm version](https://img.shields.io/npm/v/@pokertools/engine.svg)](https://www.npmjs.com/package/@pokertools/engine)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
