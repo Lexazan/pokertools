@@ -73,4 +73,34 @@ describe("Heads-up Multi-Hand Bug", () => {
       });
     }
   });
+
+  it("should reset lastAggressorSeat for a new hand", () => {
+    const engine = new PokerEngine({
+      smallBlind: 5,
+      bigBlind: 10,
+      maxPlayers: 2,
+    });
+
+    engine.sit(0, "p1", "Player 1", 1000);
+    engine.sit(1, "p2", "Player 2", 1000);
+
+    engine.deal();
+    engine.act({
+      type: ActionType.RAISE,
+      playerId: "p1",
+      amount: 1000,
+    });
+    engine.act({
+      type: ActionType.FOLD,
+      playerId: "p2",
+    });
+
+    expect(engine.state.street).toBe("SHOWDOWN");
+    expect(engine.state.lastAggressorSeat).toBe(0);
+
+    engine.deal();
+
+    expect(engine.state.handNumber).toBe(2);
+    expect(engine.state.lastAggressorSeat).toBeNull();
+  });
 });

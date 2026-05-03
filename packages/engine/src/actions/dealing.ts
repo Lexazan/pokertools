@@ -286,6 +286,7 @@ export function handleDeal(state: GameState, action: DealAction): GameState {
     currentBets,
     minRaise: state.bigBlind,
     lastRaiseAmount: state.bigBlind,
+    lastAggressorSeat: null,
     activePlayers,
     winners: null,
     rakeThisHand: 0,

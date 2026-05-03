@@ -195,16 +195,17 @@ function validateBettingAction(state: GameState, action: Action): void {
 
         // Check minimum raise requirement (unless player is going all-in)
         const raiseIncrement = action.amount - currentBet;
+        const minRaiseTo = currentBet + state.lastRaiseAmount;
 
-        if (!isAllIn && action.amount < state.minRaise) {
+        if (!isAllIn && action.amount < minRaiseTo) {
           throw new IllegalActionError(
             ErrorCodes.RAISE_TOO_SMALL,
-            `Raise to ${action.amount} is below minimum ${state.minRaise}`,
+            `Raise to ${action.amount} is below minimum ${minRaiseTo}`,
             {
               amount: action.amount,
               currentBet,
               raiseIncrement,
-              minRaise: state.minRaise,
+              minRaise: minRaiseTo,
             }
           );
         }

@@ -2,6 +2,38 @@ import { PokerEngine } from "../../src/engine/PokerEngine";
 import { ActionType } from "@pokertools/types";
 
 describe("Min-Raise After Incomplete Raise (TDA/WSOP Rules)", () => {
+  test("non-all-in heads-up small blind raise below minimum is rejected", () => {
+    const engine = new PokerEngine({
+      smallBlind: 5,
+      bigBlind: 10,
+      maxPlayers: 2,
+    });
+
+    engine.sit(0, "p0", "Player0", 1000);
+    engine.sit(1, "p1", "Player1", 1000);
+    engine.deal();
+
+    // Heads-up button/small blind acts first preflop. Raising from 5 to 15
+    // is only a 5-chip increment over the 10-chip big blind, so it is not a
+    // legal full raise unless the player is all-in.
+    expect(engine.state.actionTo).toBe(0);
+    expect(() => {
+      engine.act({
+        type: ActionType.RAISE,
+        playerId: "p0",
+        amount: 15,
+      });
+    }).toThrow();
+
+    expect(() => {
+      engine.act({
+        type: ActionType.RAISE,
+        playerId: "p0",
+        amount: 20,
+      });
+    }).not.toThrow();
+  });
+
   test("incomplete all-in raise does NOT reopen betting but sets correct min-raise", () => {
     const engine = new PokerEngine({
       smallBlind: 5,
