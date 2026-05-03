@@ -206,6 +206,7 @@ export const TableConfigSchema = z
     rakeCap: z.number().int().min(0).optional(),
     timeBankSeconds: z.number().int().positive().optional(),
     timeBankDeductionSeconds: z.number().int().positive().optional(),
+    undoHistoryLimit: z.number().int().min(0).optional(),
   })
   .refine((config) => config.bigBlind > config.smallBlind, {
     message: "Big blind must be greater than small blind",

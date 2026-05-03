@@ -150,7 +150,11 @@ export function gameReducer(state: GameState, action: Action): GameState {
   }
 
   // Add to previous states for undo
-  const previousStates = [...newState.previousStates, state].slice(-MAX_UNDO_HISTORY);
+  const undoHistoryLimit = newState.config.undoHistoryLimit ?? MAX_UNDO_HISTORY;
+  const previousStates =
+    undoHistoryLimit > 0
+      ? [...newState.previousStates, state].slice(-undoHistoryLimit)
+      : [];
 
   return {
     ...newState,
